@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Che santo tira</title>
+  <style>
+    :root {
+      --bg-cream: #f4dec6;
+      --accent-orange: #f7941d;
+      --ink: #111111;
+      /* Imposta qui il verde desiderato per i pulsanti cliccabili */
+      --btn-green: #6f8f6b;
+      --btn-green-hover: #5f7d5b;
+      --btn-radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #1b1b1b;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100dvh;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      background: var(--bg-cream);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* Pulsanti cliccabili (leggermente arrotondati) */
+    .btn {
+      background: var(--btn-green);
+      color: var(--ink);
+      border: none;
+      border-radius: var(--btn-radius);
+      padding: 14px 18px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: var(--btn-green-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    /* SCHERMATA 1: LANDING */
+    .landing-top {
+      padding: 36px 24px 20px;
+      text-align: center;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      letter-spacing: 0.04em;
+      z-index: 2;
+    }
+
+    .halo-wrap {
+      position: relative;
+      width: 82%;
+      aspect-ratio: 1 / 1;
+      margin: 8px auto -90px;
+      border-radius: 50%;
+      border: 10px solid var(--accent-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 2;
+      background: var(--bg-cream);
+    }
+
+    .landing-title {
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1.08;
+      text-transform: uppercase;
+      padding: 0 16px;
+    }
+
+    .landing-bottom {
+      flex: 1;
+      background: var(--accent-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 110px 24px 48px;
+    }
+
+    /* SCHERMATA 2: CARICAMENTO */
+    .loading-screen {
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .loader-circle {
+      width: 78vw;
+      max-width: 320px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      font-weight: 900;
+      font-size: 1.2rem;
+      line-height: 1.3;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.96); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* SCHERMATA 3: SANTO */
+    .saint-screen {
+      justify-content: space-between;
+      padding: 24px 18px 28px;
+    }
+
+    .saint-bg-arc {
+      position: absolute;
+      top: 10%;
+      right: -28%;
+      width: 78%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      z-index: 0;
+    }
+
+    .saint-card-wrap {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .saint-card-wrap img {
+      max-width: 100%;
+      max-height: 72dvh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .saint-actions {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* SCHERMATA FINALE */
+    .final-screen {
+      justify-content: center;
+      padding: 24px 0;
+    }
+
+    .final-arc {
+      background: var(--accent-orange);
+      width: 92%;
+      border-radius: 0 999px 999px 0;
+      padding: 64px 28px 64px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+    }
+
+    .final-text {
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-frame">
+    <!-- SCHERMATA 1: LANDING PAGE -->
+    <section id="screen-landing" class="screen active">
+      <div class="landing-top">
+        LA CENTRALE TI ATTIVA<br />
+        POCO PRIMA DELLO SMONTO<br />
+        E IL CAMBIO NON ARRIVA?
+      </div>
+      <div class="halo-wrap">
+        <h1 class="landing-title">CHE SANTO<br />TIRA</h1>
+      </div>
+      <div class="landing-bottom">
+        <button id="btn-start" class="btn" type="button">
+          CLICCA QUI<br />E TIRA UN SANTO
+        </button>
+      </div>
+    </section>
+
+    <!-- SCHERMATA 2: CARICAMENTO -->
+    <section id="screen-loading" class="screen loading-screen">
+      <div class="loader-circle">
+        SANTO IN EVOCAZIONE,<br />ATTENDI
+      </div>
+    </section>
+
+    <!-- SCHERMATA 3: SANTO -->
+    <section id="screen-saint" class="screen saint-screen">
+      <div class="saint-bg-arc" aria-hidden="true"></div>
+      <div class="saint-card-wrap">
+        <img id="saint-image" src="" alt="" />
+      </div>
+      <div class="saint-actions">
+        <button id="btn-reroll" class="btn" type="button">TIRANE UN ALTRO</button>
+        <button id="btn-service" class="btn" type="button">PARTI SUL<br />SERVIZIO</button>
+      </div>
+    </section>
+
+    <!-- SCHERMATA FINALE -->
+    <section id="screen-final" class="screen final-screen">
+      <div class="final-arc">
+        <div class="final-text">
+          BUONA MISSIONE,<br />
+          RENDICI FIERI<br />
+          DI TE!
+        </div>
+        <button id="btn-replay" class="btn" type="button">GIOCA ANCORA</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Sostituisci i percorsi con i file esatti scaricati dalla cartella Drive
+    const SAINTS = [
+      {
+        id: 1,
+        title: "Beata Chiara da Pistoia, educatrice dei Pratesi",
+        src: "./assets/santo-1.png"
+      },
+      {
+        id: 2,
+        title: "San Paolo da Prunetta, autista tra gli autisti",
+        src: "./assets/santo-2.png"
+      },
+      {
+        id: 3,
+        title: "Sorella Asia, martire dei civilisti",
+        src: "./assets/santo-3.png"
+      },
+      {
+        id: 4,
+        title: "Sorella Giada, dispensatrice del pettegolezzo",
+        src: "./assets/santo-4.png"
+      },
+      {
+        id: 5,
+        title: "Sorella Aurora, soccorritrice tra gli americani",
+        src: "./assets/santo-5.png"
+      }
+    ];
+
+    const screens = {
+      landing: document.getElementById("screen-landing"),
+      loading: document.getElementById("screen-loading"),
+      saint: document.getElementById("screen-saint"),
+      final: document.getElementById("screen-final")
+    };
+
+    const saintImg = document.getElementById("saint-image");
+    let loadingTimer = null;
+    let lastSaintId = null;
+
+    // Jingle celestiale sintetizzato via Web Audio API (nessun file esterno richiesto)
+    let audioCtx = null;
+    let jingleInterval = null;
+
+    function playCelestialNote(freq, duration = 0.55, gainPeak = 0.04) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function startJingle(suspense = false) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      clearInterval(jingleInterval);
+      const notes = suspense
+        ? [523.25, 587.33, 622.25, 739.99, 783.99]
+        : [523.25, 659.25, 783.99, 1046.5];
+      let i = 0;
+
+      const tick = () => {
+        playCelestialNote(notes[i % notes.length], suspense ? 0.35 : 0.65, suspense ? 0.05 : 0.03);
+        i++;
+      };
+      tick();
+      jingleInterval = setInterval(tick, suspense ? 420 : 750);
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach((el) => el.classList.remove("active"));
+      screens[name].classList.add("active");
+    }
+
+    function pickRandomSaint() {
+      const pool = SAINTS.filter((s) => s.id !== lastSaintId);
+      const chosen = pool[Math.floor(Math.random() * pool.length)] || SAINTS[0];
+      lastSaintId = chosen.id;
+      saintImg.src = chosen.src;
+      saintImg.alt = chosen.title;
+    }
+
+    function startEvocation() {
+      clearTimeout(loadingTimer);
+      showScreen("loading");
+      startJingle(true);
+
+      loadingTimer = setTimeout(() => {
+        pickRandomSaint();
+        showScreen("saint");
+        startJingle(false);
+      }, 5000);
+    }
+
+    document.getElementById("btn-start").addEventListener("click", startEvocation);
+    document.getElementById("btn-reroll").addEventListener("click", startEvocation);
+    document.getElementById("btn-service").addEventListener("click", () => {
+      clearTimeout(loadingTimer);
+      showScreen("final");
+      startJingle(false);
+    });
+    document.getElementById("btn-replay").addEventListener("click", () => {
+      clearTimeout(loadingTimer);
+      showScreen("landing");
+      startJingle(false);
+    });
+  </script>
+</body>
+</html>
